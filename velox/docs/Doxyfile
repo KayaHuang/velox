@@ -1,0 +1,54 @@
+### Doxygen configuration for Velox public C++ API reference.
+###
+### This file is intentionally minimal and optimized for generating XML
+### suitable for Sphinx+Breathe (see velox/docs/conf.py).
+###
+### Run from velox/docs:
+###   doxygen Doxyfile
+
+PROJECT_NAME           = "Velox"
+PROJECT_BRIEF          = "C++ vectorized database acceleration library"
+
+# Relative to this Doxyfile location (velox/docs).
+OUTPUT_DIRECTORY       = _build/doxygen
+
+GENERATE_HTML          = NO
+GENERATE_LATEX         = NO
+GENERATE_XML           = YES
+XML_OUTPUT             = xml
+
+# Velox headers live under ../velox (relative to velox/docs).
+INPUT                  = ..
+RECURSIVE              = YES
+
+# Focus on header-defined public API surface.
+FILE_PATTERNS          = *.h *.hpp
+
+# Keep the reference strictly "public" from a C++ standpoint.
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = NO
+EXTRACT_LOCAL_METHODS  = NO
+
+# Avoid pulling in non-API noise (tests, fuzzers, benchmarks, third-party).
+EXCLUDE_PATTERNS       = */docs/* \
+                         */tests/* \
+                         */test/* \
+                         */fuzzer/* \
+                         */fuzz/* \
+                         */benchmarks/* \
+                         */benchmark/* \
+                         */experimental/* \
+                         */external/* \
+                         */third_party/*
+
+# Keep output deterministic and fast.
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+
+# Avoid requiring graphviz/dot in CI.
+HAVE_DOT               = NO
+
+# Produce stable, simple names in Breathe output.
+CASE_SENSE_NAMES       = YES

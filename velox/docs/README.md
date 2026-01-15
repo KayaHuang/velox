@@ -6,13 +6,22 @@ We use Sphinx to generate documentation and GitHub pages to publish it.
 
 ## Building
 
-To install Sphinx: `easy_install -U sphinx`
+The documentation build is driven by Sphinx. The CI workflow installs the
+required Python dependencies via `uv` using the `docs` extra from
+`pyproject.toml`.
+
+The C++ API reference is generated automatically using Doxygen XML and rendered
+in Sphinx via Breathe. If `doxygen` is not available, the API reference pages
+will be empty.
 
 `sphinx-quickstart` command was used to generate the initial Makefile and config.
 
 To build the documentation, e.g. generate HTML files from .rst files:
 
 Run `make html` from velox/docs.
+
+If you want to ensure C++ API reference generation locally, install Doxygen and
+make sure `doxygen` is available on `PATH`.
 
 Navigate to
 `velox/docs/_build/html/index.html` in your browser to view the documentation.
