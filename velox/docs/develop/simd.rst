@@ -31,6 +31,13 @@ NEON         128                  Yes           ARM
 SVE          128 - 2048           No            ARM
 ============ ==================== ============= ==========
 
+ARM NEON / SVE details
+----------------------
+
+For ARM-specific discussion of **which operators and hot paths benefit from SIMD**
+and how the implementation maps to **NEON intrinsics** (and why SVE is currently
+not enabled by default), see :doc:`/develop/arm-neon-sve`.
+
 xsimd Basics
 ------------
 
