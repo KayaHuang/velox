@@ -58,7 +58,7 @@ jobs:
 
       - name: Install System Dependencies
         run: |
-          dnf install -y --setopt=install_weak_deps=False pandoc
+          dnf install -y --setopt=install_weak_deps=False pandoc doxygen
 
       - name: CCache Stats Before
         run: ccache -sz

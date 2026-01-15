@@ -25,6 +25,8 @@
 #
 import os
 import sys
+import shutil
+import subprocess
 
 # sys.path.insert(0, os.path.abspath('.'))
 
@@ -52,6 +54,7 @@ extensions = [
     "spark",
     "iceberg",
     "delta",
+    "breathe",
     "sphinx.ext.autodoc",
     "sphinx.ext.doctest",
     "sphinx.ext.mathjax",
@@ -63,6 +66,42 @@ extensions = [
 ]
 
 autosummary_generate = True
+
+
+# -- C++ API Reference (Doxygen + Breathe) ------------------------------------
+#
+# We generate Doxygen XML from the public C++ headers under velox/ and let Sphinx
+# render it via Breathe directives. This keeps the API reference comprehensive
+# and always up to date.
+_DOCS_DIR = os.path.abspath(os.path.dirname(__file__))
+_DOXYGEN_XML_DIR = os.path.join(_DOCS_DIR, "_build", "doxygen", "xml")
+
+breathe_projects = {"velox": _DOXYGEN_XML_DIR}
+breathe_default_project = "velox"
+
+
+def _run_doxygen(app) -> None:
+    """Generate Doxygen XML into velox/docs/_build/doxygen/xml.
+
+    This runs automatically for Sphinx builds when Doxygen is present. If Doxygen
+    isn't installed, we skip generation (API reference pages will be empty).
+    """
+    if shutil.which("doxygen") is None:
+        # Keep docs build usable in minimal environments.
+        print("Doxygen not found in PATH; skipping C++ API reference generation.")
+        return
+
+    doxyfile = os.path.join(_DOCS_DIR, "Doxyfile")
+    if not os.path.exists(doxyfile):
+        print(f"Missing Doxyfile at {doxyfile}; skipping Doxygen run.")
+        return
+
+    os.makedirs(os.path.dirname(_DOXYGEN_XML_DIR), exist_ok=True)
+    subprocess.check_call(["doxygen", doxyfile], cwd=_DOCS_DIR)
+
+
+def setup(app):
+    app.connect("builder-inited", _run_doxygen)
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]

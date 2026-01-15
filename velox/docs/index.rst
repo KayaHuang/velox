@@ -6,6 +6,7 @@ Velox Documentation
     :maxdepth: 2
 
     velox-in-10-min
+    api/index
     monthly-updates
     functions
     spark_functions
